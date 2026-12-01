@@ -33,6 +33,6 @@ The production site is in `dist/`. Serve it over HTTP to preview the React app. 
 
 After setup, updates publish when the rebuilt files are pushed to `gh-pages`. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-### Enable Google Analytics
+### Google Analytics
 
-Create a GA4 Web data stream for `https://shuwenkan.github.io/`. Set `VITE_GA_MEASUREMENT_ID` to its `G-…` Measurement ID in the environment that runs `npm run build`, then publish the new build. Analytics loads on the public hostname when it has a valid ID. Use **Reports → Realtime** to verify collection after deployment. [Google Analytics setup guide](https://support.google.com/analytics/answer/14183469?hl=en)
+The public GA4 Measurement ID is set in `.env.production`. Update `VITE_GA_MEASUREMENT_ID` there if the Web data stream changes, then rebuild and publish. Analytics loads on `shuwenkan.github.io`. View visits in **Reports → Realtime**. [Google Analytics Realtime guide](https://support.google.com/analytics/answer/9271392?hl=en)
