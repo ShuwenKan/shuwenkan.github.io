@@ -1,15 +1,8 @@
-import {
-  additionalPublications,
-  experience,
-  featuredPublications,
-  preprints,
-  profile,
-  research,
-} from './profile.js'
+import { experience, profile, research } from './profile.js'
 
-function WorkList({ works, featured = false }) {
+function WorkList({ works }) {
   return (
-    <ul className={featured ? 'featured-papers' : 'entry-list'} role="list">
+    <ul className="entry-list" role="list">
       {works.map(({ title, shortTitle, description, venue, url }) => (
         <li key={url}>
           <a href={url} aria-label={shortTitle ? title : undefined}>
@@ -33,7 +26,7 @@ export default function App() {
           <p className="bio">{profile.about}</p>
         </div>
         <nav className="profile-links" aria-label="Profile links">
-          <a className="primary-link" href="#publications">Selected papers</a>
+          <a className="primary-link" href="#publications">Research &amp; papers</a>
           <a href={profile.scholarUrl}>Google Scholar</a>
           <a href={profile.linkedinUrl}>LinkedIn</a>
         </nav>
@@ -42,26 +35,19 @@ export default function App() {
       <main>
         <section aria-labelledby="research">
           <h2 id="research">Research</h2>
-          <ul className="research-list" role="list">
-            {research.map(({ title, description }) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
+          <div className="thrust-grid" id="publications">
+            {research.map(({ id, title, description, papers }) => (
+              <details className="thrust" key={id}>
+                <summary aria-labelledby={id}>
+                  <span className="thrust-title" id={id}>{title}</span>
+                  <span className="thrust-description">{description}</span>
+                  <span className="thrust-count">{papers.length} related papers</span>
+                  <span className="thrust-toggle" aria-hidden="true" />
+                </summary>
+                <WorkList works={papers} />
+              </details>
             ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="publications">
-          <h2 id="publications">Selected publications</h2>
-          <WorkList works={featuredPublications} featured />
-          <details className="more-publications">
-            <summary>More publications and preprints</summary>
-            <h3>Additional publications</h3>
-            <WorkList works={additionalPublications} />
-            <h3>Preprints</h3>
-            <WorkList works={preprints} />
-          </details>
+          </div>
         </section>
 
         <section aria-labelledby="experience">

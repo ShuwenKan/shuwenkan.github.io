@@ -1,6 +1,6 @@
 # Shuwen Kan’s personal website
 
-This React and Vite project builds Shuwen Kan’s homepage. The page presents a short bio, research areas, selected publications, and experience. The publication cards and research areas stack on narrower screens. The site bundles Roboto Light and its SIL Open Font License.
+This React and Vite project builds Shuwen Kan’s homepage. Each research thrust expands to show related papers. The two panels stack on narrower screens. The site bundles Roboto Light and its SIL Open Font License.
 
 ## Work on the site
 
