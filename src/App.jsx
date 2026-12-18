@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { experience, profile, research } from './profile.js'
 
 const sectionLinks = [
+  { id: 'about', label: 'About' },
   { id: 'research', label: 'Research' },
-  ...research.map(({ id, tabLabel }) => ({ id, label: tabLabel })),
+  { id: 'publications', label: 'Publications' },
   { id: 'experience', label: 'Experience' },
 ]
 
@@ -13,15 +14,16 @@ function revealSection(id) {
   return section
 }
 
-function WorkList({ works }) {
+function WorkList({ works, fullTitles = false }) {
   return (
     <ul className="entry-list" role="list">
-      {works.map(({ title, shortTitle, description, venue, url }) => (
+      {works.map(({ title, shortTitle, authors, description, venue, url }) => (
         <li key={url}>
-          <a href={url} aria-label={shortTitle ? title : undefined}>
-            {shortTitle ?? title}
+          <a href={url} aria-label={!fullTitles && shortTitle ? title : undefined}>
+            {fullTitles ? title : shortTitle ?? title}
           </a>
-          {description && <p>{description}</p>}
+          {fullTitles && authors && <span className="metadata authors">{authors}</span>}
+          {!fullTitles && description && <p>{description}</p>}
           {venue && <span className="metadata">{venue}</span>}
         </li>
       ))}
@@ -30,13 +32,14 @@ function WorkList({ works }) {
 }
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState('')
+  const [activeSection, setActiveSection] = useState('about')
 
   useEffect(() => {
     function syncSection() {
       const id = window.location.hash.slice(1)
-      setActiveSection(id === 'publications' ? 'research' : id)
-      revealSection(id)?.scrollIntoView()
+      const section = revealSection(id)
+      setActiveSection(section?.matches('details.thrust') ? 'research' : id || 'about')
+      section?.scrollIntoView()
     }
 
     syncSection()
@@ -46,19 +49,15 @@ export default function App() {
 
   return (
     <div className="page">
-      <header className="masthead">
-        <nav className="section-tabs" aria-label="Page sections">
-          {sectionLinks.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              aria-current={activeSection === id ? 'location' : undefined}
-              onClick={() => revealSection(id)}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
+      <nav className="section-tabs" aria-label="Page sections">
+        {sectionLinks.map(({ id, label }) => (
+          <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined}>
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <header className="masthead" id="about">
         <div className="intro">
           <p className="affiliation">{profile.position} · {profile.university}</p>
           <h1>{profile.name}</h1>
@@ -73,7 +72,7 @@ export default function App() {
       <main>
         <section aria-labelledby="research">
           <h2 id="research">Research</h2>
-          <div className="thrust-grid" id="publications">
+          <div className="thrust-grid">
             {research.map(({ id, title, description, papers }) => (
               <details className="thrust" id={id} key={id}>
                 <summary aria-labelledby={`${id}-title`}>
@@ -84,6 +83,18 @@ export default function App() {
                 </summary>
                 <WorkList works={papers} />
               </details>
+            ))}
+          </div>
+        </section>
+
+        <section id="publications" aria-labelledby="publications-heading">
+          <h2 id="publications-heading">Selected publications</h2>
+          <div className="publication-groups">
+            {research.map(({ id, title, papers }) => (
+              <div key={id}>
+                <h3>{title}</h3>
+                <WorkList works={papers} fullTitles />
+              </div>
             ))}
           </div>
         </section>
