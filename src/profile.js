@@ -11,6 +11,7 @@ export const profile = {
 export const research = [
   {
     id: 'fault-tolerant-quantum-computing',
+    tabLabel: 'Fault tolerance',
     title: 'Fault-tolerant quantum computing',
     description: 'I benchmark logical operations under hardware-inspired noise and study how decoders, compilers, and architectures affect their cost.',
     papers: [
@@ -44,6 +45,7 @@ export const research = [
   },
   {
     id: 'distributed-quantum-systems',
+    tabLabel: 'Distributed systems',
     title: 'Distributed quantum systems',
     description: 'I design how quantum circuits are partitioned, routed, and scheduled across processors and study how those processors work with classical systems.',
     papers: [

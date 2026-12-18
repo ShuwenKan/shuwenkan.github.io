@@ -58,7 +58,33 @@ summary:hover {
   align-items: end;
   gap: 16px 26px;
   border-block-start: 3px solid var(--link);
-  padding-block: clamp(15px, 3vw, 28px) clamp(20px, 3vw, 34px);
+  padding-block: 4px clamp(20px, 3vw, 34px);
+}
+
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  column-gap: 5px;
+  border-block-end: 1px solid var(--rule);
+}
+
+.section-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 9px;
+  border-block-end: 2px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.section-tabs a:hover,
+.section-tabs a[aria-current="location"] {
+  border-block-end-color: var(--link);
+  color: var(--link);
+  background: #edf6f4;
 }
 
 .masthead h1 {
@@ -95,18 +121,6 @@ main p,
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-}
-
-.primary-link {
-  padding-inline: 12px;
-  border-radius: 4px;
-  background: var(--link);
-  color: #fff;
-  text-decoration: none;
-}
-
-.primary-link:hover {
-  text-decoration: underline;
 }
 
 main > section {
@@ -146,6 +160,12 @@ main h3 {
   border: 1px solid var(--rule);
   border-radius: 10px;
   background: #fff;
+}
+
+#research,
+#experience,
+.thrust {
+  scroll-margin-block-start: 12px;
 }
 
 .thrust:hover,
