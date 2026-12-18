@@ -1,6 +1,6 @@
 # Shuwen Kan’s personal website
 
-This React and Vite project builds the One-Screen Overview homepage. About and Research sit side by side above Selected Publications on wide screens. The sections stack on narrower screens. The site bundles Roboto Light and its SIL Open Font License.
+This React and Vite project builds Shuwen Kan’s homepage. The page presents a short bio, research areas, selected publications, and experience. The publication cards and research areas stack on narrower screens. The site bundles Roboto Light and its SIL Open Font License.
 
 ## Work on the site
 
@@ -13,7 +13,7 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-- Edit the bio, profile links, research topics, and publications in `src/profile.js`.
+- Edit the bio, profile links, research topics, publications, and experience in `src/profile.js`.
 - Update the page structure in `src/App.jsx` and the layout in `src/site.css`.
 
 ## Build and host
